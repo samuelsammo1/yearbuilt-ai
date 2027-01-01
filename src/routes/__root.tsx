@@ -8,8 +8,11 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
+import type { User } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
+import { AccountContext } from "@/components/yearbuilt/account-context";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ArchiveProvider } from "@/components/yearbuilt/archive-context";
@@ -123,14 +126,34 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  const router = useRouter();
+  const [account, setAccount] = useState<{user:User|null;loading:boolean;error:string}>({user:null,loading:true,error:''});
+  useEffect(() => {
+    let active = true;
+    let transitioned = false;
+    const {data:{subscription}} = supabase.auth.onAuthStateChange((event, session) => {
+      if(event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
+      transitioned = true;
+      setAccount({user:session?.user ?? null, loading:false, error:''});
+      if(event === 'SIGNED_OUT') { void queryClient.cancelQueries(); queryClient.clear(); }
+      else void queryClient.invalidateQueries();
+      void router.invalidate();
+    });
+    void supabase.auth.getUser().then(({data,error}) => {
+      if(active && !transitioned) setAccount({user:data.user,loading:false,error:error && error.name !== 'AuthSessionMissingError' ? 'Your account could not be checked. Please try signing in again.' : ''});
+    }).catch(() => {if(active && !transitioned) setAccount({user:null,loading:false,error:'Your account could not be checked. Please try signing in again.'});});
+    return () => {active = false; subscription.unsubscribe();};
+  }, [queryClient, router]);
   return (
     <QueryClientProvider client={queryClient}>
+      <AccountContext.Provider value={account}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <ArchiveProvider>
+      <ArchiveProvider key={account.user?.id ?? "guest"}>
         <Shell>
           <Outlet />
         </Shell>
       </ArchiveProvider>
+      </AccountContext.Provider>
     </QueryClientProvider>
   );
 }

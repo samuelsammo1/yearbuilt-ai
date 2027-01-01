@@ -4,5 +4,5 @@ import { pageHead } from "@/lib/meta";
 
 export const Route = createFileRoute("/settings")({
   component: SettingsView,
-  head: () => pageHead("Archive Settings", "Edit your temporary archive profile and control its private preview."),
+  head: () => pageHead("Archive Settings", "Manage your private personal account profile and review separate archive sharing controls."),
 });

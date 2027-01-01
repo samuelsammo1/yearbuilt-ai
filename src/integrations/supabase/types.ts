@@ -234,6 +234,40 @@ export type Database = {
           },
         ]
       }
+      profiles: {
+        Row: {
+          avatar_url: string
+          created_at: string
+          display_name: string
+          github_username: string
+          id: string
+          reduce_motion: boolean
+          show_tips: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string
+          created_at?: string
+          display_name?: string
+          github_username?: string
+          id: string
+          reduce_motion?: boolean
+          show_tips?: boolean
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string
+          created_at?: string
+          display_name?: string
+          github_username?: string
+          id?: string
+          reduce_motion?: boolean
+          show_tips?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       project_technologies: {
         Row: {
           created_at: string

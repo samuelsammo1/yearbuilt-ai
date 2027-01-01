@@ -8,6 +8,13 @@
       "when": 1798692482915,
       "tag": "0000_yearbuilt_archive_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798765747466,
+      "tag": "0001_private_account_profiles",
+      "breakpoints": true
     }
   ]
 }
