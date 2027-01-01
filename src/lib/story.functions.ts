@@ -1,6 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { storySchema } from '@/lib/archive';
 
 const projectInput = z.object({
@@ -37,7 +36,6 @@ const requestSchema = z.object({
 });
 
 export const generateStory = createServerFn({ method: 'POST' })
-  .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => requestSchema.parse(input))
   .handler(async ({ data }) => {
     const apiKey = process.env['GEMINI_API_KEY'];
