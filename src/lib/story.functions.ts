@@ -81,7 +81,8 @@ export const generateStory = createServerFn({ method: 'POST' })
             'x-goog-api-key': apiKey,
           },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemInstruction }] },\n            contents: [{ role: 'user', parts: [{ text: JSON.stringify(selectedFacts) }] }],
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: 'user', parts: [{ text: JSON.stringify(selectedFacts) }] }],
             generationConfig: {
               temperature: 0.35,
               responseMimeType: 'application/json',
