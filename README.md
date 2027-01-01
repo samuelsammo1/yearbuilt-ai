@@ -1,67 +1,81 @@
 # YearBuilt AI
 
-Create a completely new application named "YearBuilt AI" for the DEV Community New Year Challenge 2026. This is an original, standalone project, not an extension of any existing project.
+**Your year in code, told by AI.**
 
-PRODUCT GOAL
-Build a polished, responsive developer year-in-review / time-capsule application: "Your year in code, told by AI." The primary competition target is Best Use of Google AI. The app must demonstrate a meaningful, secure Gemini integration rather than a generic chatbot.
+YearBuilt AI is a developer year-in-review and time capsule. It helps developers collect projects, milestones, technologies, lessons, and goals; review the provenance of each entry; and turn selected evidence into an editable year story.
 
-VISUAL DIRECTION
-Premium dark-purple developer dashboard; deep midnight/plum background, refined violet and indigo gradients, restrained gold accents, subtle glow, crisp typography, excellent spacing, elegant cards, tasteful charts and timeline visuals. Make it feel like a finished developer product, not a generic admin template. Fully responsive and accessible, with polished loading, empty, error and success states.
+## Current implementation status
 
-STACK / ARCHITECTURE
-- React + TypeScript, Tailwind CSS and shadcn/ui.
-- Supabase/PostgreSQL for persistence and Supabase Auth where authentication is implemented.
-- Use Supabase Edge Functions (or the platform's secure server-side function equivalent) for Gemini requests. Never expose Gemini API keys, Supabase service-role keys, GitHub tokens, or other secrets in browser code. Use environment secrets and validate requests server-side.
-- Integrate GitHub public API in a safe, rate-limit-aware way. Start with public profile/repository data and clearly label unavailable/private contribution data; do not invent activity or statistics.
-- Keep a clean, typed, modular architecture and document setup, environment variables, database schema/migrations, security/RLS policies, and deployment.
-- If Supabase project credentials or Gemini key are not yet available, build the integration interfaces and secure function scaffolding with clear setup instructions; do not fabricate credentials or pretend live integrations are connected.
+This repository is actively being prepared for the DEV Community New Year Challenge. Treat the following as the honest status of this branch:
 
-CORE USER EXPERIENCE
-1. Landing / overview: compelling hero, product explanation, example preview, clear CTA to create an archive.
-2. Developer archive workspace: profile, year selector fixed initially to 2026, editable milestones, projects, technologies, lessons and goals.
-3. Timeline: chronological milestones with dates, categories and evidence/source links.
-4. Project showcase: project name, description, role, status (idea / in progress / completed), technologies, dates, links, outcomes and optional media. Clearly distinguish verified/imported facts from user-entered content.
-5. GitHub connection/import: allow entering a GitHub username and retrieve public profile and public repositories; show source links and import confirmation. Never claim private contribution access.
-6. Gemini Year-in-Review Studio: user selects included projects/milestones and generates a structured narrative, highlights, learning patterns, project summaries and suggested 2027 goals. Prompt Gemini to use only supplied facts, avoid unsupported claims, and flag missing information. Show editable generated output and a visible AI-generated label.
-7. Insights: aggregate only actual archive data; no fabricated metrics. Include technology distribution and project-status summaries.
-8. 2027 vision board: editable goals, categories, target dates and progress.
-9. Shareable public archive / read-only presentation view with privacy controls and clear consent before publishing.
-10. About / methodology / privacy information, explaining what data is stored and how AI-generated content is produced.
+- Responsive dark-purple interface and primary workspace routes: implemented in the app; browser QA still required.
+- Demo archive: retained as an explicit sample-data module, but new workspaces now start empty.
+- Archive persistence: browser-local storage, namespaced by signed-in user ID; this is not yet cloud/database persistence.
+- GitHub import: public profile and public repository metadata only; no private repositories or contribution history.
+- Gemini: UI and structured story contract exist, but live authenticated generation is not yet verified. The local sample preview is deterministic and must never be described as Gemini output.
+- Public archive publishing: preview only; publishing is not enabled.
+- Challenge submission assets: add only after deployment, screenshots, demo video, and article are actually available.
 
-DATA MODEL
-Design normalized Supabase tables and migrations for profiles, archives, projects, milestones, technologies (and project_technologies join), goals, generated_stories / AI generations, GitHub connections or import metadata, and public-share settings. Add created_at/updated_at, ownership relationships, indexes, constraints, and strict Row Level Security. Public archive reads must expose only explicitly published fields; private records must remain private. Do not store GitHub access tokens unless genuinely required; prefer public unauthenticated endpoints initially.
+## Technology
 
-INITIAL CONTENT
-Create a clearly marked sample/demo archive to make the UI understandable, but label every sample as demo data and make it removable. Do not silently present fictional achievements as the user's real history. Prepare an editable profile and empty-state onboarding so the owner can enter accurate 2026 details. The real user's known project names may appear as draft/unverified entries only if clearly labeled and editable: PiDataForce, AgentOps, WEBORA, ListLoom, ServicePilot AI, and Samtex Digital Technology. Do not invent dates, outcomes, usage numbers, awards, or completion statuses.
+- React 19, TypeScript, TanStack Start and TanStack Router
+- Tailwind CSS v4 and shadcn/ui / Radix UI
+- Supabase Auth client integration
+- Vitest and Testing Library
 
-DELIVERABLES FOR THIS FIRST BUILD
-- Build the complete frontend experience and coherent navigation.
-- Establish typed data architecture and Supabase schema/migration/RLS design, implementing it where project backend provisioning permits.
-- Create secure Gemini Edge Function scaffolding and a clear server-side prompt/response contract.
-- Add GitHub public data import scaffolding and robust error/loading states.
-- Include README with local setup, environment variable names (never values), Supabase setup, Gemini setup, GitHub API limitations, security notes, and deployment steps.
-- Include a visible "Challenge submission" section with placeholders for DEV article URL, public repository URL, deployed URL, demo video and screenshots.
-- Run available checks and fix build/type errors before reporting.
+## Local development
 
-Do not publish or launch externally without asking. Do not purchase anything. Begin implementation now and report exactly what is implemented, what requires credentials or user action, and the next steps.
+Requirements: Node.js compatible with the Vite version in `package.json`, and npm.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b34d5dcd-8175-4c4d-8619-eafed2565f5b).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
+git clone https://github.com/samuelsammo1/yearbuilt-ai.git
+cd yearbuilt-ai
+npm install
+cp .env.example .env
 npm run dev
 ```
+
+Use `npm run build`, `npm run lint`, and `npm test` before proposing a release.
+
+## Environment variables
+
+Copy `.env.example` to `.env` and provide the public Supabase project configuration for the intended environment:
+
+- `SUPABASE_PROJECT_ID`
+- `SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_URL`
+- `VITE_SUPABASE_PROJECT_ID`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+- `VITE_SUPABASE_URL`
+
+These are public browser configuration values, not authorization secrets. Never put a Supabase service-role key, Gemini API key, Lovable API key, GitHub token, or other private credential in a `VITE_*` variable or commit it to Git. Private AI credentials belong only in the platform's server-side secret manager.
+
+## Privacy and data boundaries
+
+- New archives begin empty; sample content is illustrative only.
+- Browser-local archive state is scoped by account ID when signed in and by a guest namespace otherwise. It is not a substitute for server-side persistence or database RLS.
+- Public GitHub import is limited to information returned by unauthenticated public endpoints. A repository does not prove ownership, contribution, completion, impact, or activity in a particular year.
+- AI story output must be grounded only in selected archive facts, preserve evidence identifiers, label missing information, and remain editable.
+- Public sharing must remain opt-in and must use a separate, reviewed public snapshot. It is not enabled by this branch.
+
+## Deployment
+
+The project is connected to Lovable. Changes merged or pushed to the connected branch can sync into the Lovable project. Review the branch and run the checks before publishing through Lovable. Do not deploy until authentication, environment configuration, persistence, privacy, and mobile/desktop QA have been checked.
+
+## Competition submission checklist
+
+- [ ] Public repository visibility confirmed
+- [ ] Deployed application URL verified
+- [ ] Gemini integration exercised end-to-end with evidence-linked output
+- [ ] Screenshots captured from the real app
+- [ ] Short demo video recorded
+- [ ] DEV article published with accurate build notes
+- [ ] Challenge submission completed by the entrant
+
+## Project principles
+
+1. Facts before flair.
+2. Demo data is never presented as a user's history.
+3. Imported metadata is attributed and not treated as proof.
+4. AI output is transparent, reviewable, and editable.
+5. Private by default; public only after explicit consent.
