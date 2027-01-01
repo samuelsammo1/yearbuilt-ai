@@ -148,7 +148,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AccountContext.Provider value={account}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <ArchiveProvider key={account.user?.id ?? "guest"}>
+      <ArchiveProvider key={account.user?.id ?? "guest"} userId={account.user?.id ?? null}>
         <Shell>
           <Outlet />
         </Shell>
