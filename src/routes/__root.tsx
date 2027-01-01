@@ -86,14 +86,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "YearBuilt AI — Your Year in Code" },
+      { name: "description", content: "A private developer time capsule. Collect your real projects, reflect with evidence-grounded AI, and shape your next chapter." },
+      { name: "author", content: "YearBuilt AI" },
+      { property: "og:title", content: "YearBuilt AI — Your Year in Code" },
+      { property: "og:description", content: "A private developer time capsule. Collect your real projects, reflect with evidence-grounded AI, and shape your next chapter." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@YearBuiltAI" },
     ],
     links: [
       {
@@ -111,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <HeadContent />
       </head>
@@ -148,7 +148,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AccountContext.Provider value={account}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <ArchiveProvider key={account.user?.id ?? "guest"}>
+      <ArchiveProvider key={account.user?.id ?? "guest"} userId={account.user?.id ?? null}>
         <Shell>
           <Outlet />
         </Shell>
