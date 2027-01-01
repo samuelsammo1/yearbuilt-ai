@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ArchiveProvider } from "@/components/yearbuilt/archive-context";
+import { Shell } from "@/components/yearbuilt/shell";
 
 function NotFoundComponent() {
   return (
@@ -124,7 +126,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <ArchiveProvider>
+        <Shell>
+          <Outlet />
+        </Shell>
+      </ArchiveProvider>
     </QueryClientProvider>
   );
 }
