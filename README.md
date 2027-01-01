@@ -12,7 +12,7 @@ This repository is actively being prepared for the DEV Community New Year Challe
 - Demo archive: retained as an explicit sample-data module, but new workspaces now start empty.
 - Archive persistence: browser-local storage, namespaced by signed-in user ID; this is not yet cloud/database persistence.
 - GitHub import: public profile and public repository metadata only; no private repositories or contribution history.
-- Gemini: UI and structured story contract exist, but live authenticated generation is not yet verified. The local sample preview is deterministic and must never be described as Gemini output.
+- Gemini: authenticated server-side generation is implemented on this branch using the Google Generative Language API and `GEMINI_API_KEY`. End-to-end live generation is not yet verified; the local sample preview is deterministic and must never be described as Gemini output.
 - Public archive publishing: preview only; publishing is not enabled.
 - Challenge submission assets: add only after deployment, screenshots, demo video, and article are actually available.
 
@@ -48,7 +48,7 @@ Copy `.env.example` to `.env` and provide the public Supabase project configurat
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 - `VITE_SUPABASE_URL`
 
-These are public browser configuration values, not authorization secrets. Never put a Supabase service-role key, Gemini API key, Lovable API key, GitHub token, or other private credential in a `VITE_*` variable or commit it to Git. Private AI credentials belong only in the platform's server-side secret manager.
+These are public browser configuration values, not authorization secrets. Never put a Supabase service-role key, Gemini API key, Lovable API key, GitHub token, or other private credential in a `VITE_*` variable or commit it to Git. Private AI credentials belong only in the platform's server-side secret manager. Set `GEMINI_API_KEY` in the deployment environment's server-side secrets. The story-generation endpoint requires a valid signed-in Supabase user; it sends only selected projects, selected milestones, and the lesson text to Gemini. The server validates the structured response and rejects evidence IDs or project IDs that were not included in the request. Generation is not persisted to a cloud archive in this branch.
 
 ## Privacy and data boundaries
 
